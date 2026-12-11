@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <menuitem id="material_request_main_menu" name="Material Request">
+        <menuitem id="material_request_submenu_1" name="Material management">
+            <menuitem id="material_request_menu"
+                      action="action_material_request"/>
+            <menuitem id="material_menu" name="Material"
+                      action="sale.product_template_action"/>
+        </menuitem>
+        <menuitem id="material_request_submenu_2" name="Requests management">
+            <menuitem id="managers_request_menu" action="action_managers_request"/>
+        </menuitem>
+    </menuitem>
+</odoo>

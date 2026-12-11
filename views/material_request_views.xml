@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_material_request" model="ir.actions.act_window">
+        <field name="name">Material Request</field>
+        <field name="res_model">material.request</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+    <record id="material_request_view_list" model="ir.ui.view">
+        <field name="name">material.request.view.list</field>
+        <field name="model">material.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="employee_id"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="material_request_view_form" model="ir.ui.view">
+        <field name="name">material.request.view.form</field>
+        <field name="model">material.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="request_to_approve" type="object"
+                            string="Request to approve"
+                            invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"
+                            options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" required="True"/>
+                            <field name="user_id" required="True"/>
+                        </group>
+                        <group>
+                            <field name="company_id"/>
+                        </group>
+                        <notebook>
+                            <page string="lines">
+                                <field name="material_line_ids">
+                                    <list editable="bottom">
+                                        <field name="product_id"
+                                               required="True"/>
+                                        <field name="method"
+                                               required="True"/>
+                                        <field name="quantity"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+</odoo>

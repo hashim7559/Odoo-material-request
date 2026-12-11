@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="action_managers_request" model="ir.actions.act_window">
+        <field name="name">Managers Request</field>
+        <field name="res_model">managers.request</field>
+        <field name="view_mode">list,form,kanban</field>
+    </record>
+
+    <record id="managers_request_view_list" model="ir.ui.view">
+        <field name="name">managers.request.view.list</field>
+        <field name="model">managers.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ref"/>
+                <field name="employee_id"/>
+                <button name="request_approve" type="object" string="Approve"/>
+                <button name="request_reject" type="object" string="Reject"/>
+                <field name="user_id"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+<!--    <record id="material_request_view_form" model="ir.ui.view">-->
+<!--        <field name="name">material.request.view.form</field>-->
+<!--        <field name="model">material.request</field>-->
+<!--        <field name="arch" type="xml">-->
+<!--            <form>-->
+<!--                <header>-->
+<!--                    <button name="request_to_approve" type="object"-->
+<!--                            string="Request to approve"/>-->
+<!--                    <field name="state" widget="statusbar" />-->
+<!--                </header>-->
+<!--                <sheet>-->
+<!--                    <group>-->
+<!--                        <group>-->
+<!--                            <field name="employee_id"/>-->
+<!--                            <field name="user_id"/>-->
+<!--                        </group>-->
+<!--                        <group>-->
+<!--                            <field name="company_id"/>-->
+<!--                        </group>-->
+<!--                        <notebook>-->
+<!--                            <page string="lines">-->
+<!--                                <field name="material_line_ids">-->
+<!--                                    <list editable="bottom">-->
+<!--                                        <field name="product_id"/>-->
+<!--                                        <field name="quantity"/>-->
+<!--                                    </list>-->
+<!--                                </field>-->
+<!--                            </page>-->
+<!--                        </notebook>-->
+<!--                    </group>-->
+<!--                </sheet>-->
+<!--            </form>-->
+<!--        </field>-->
+<!--    </record>-->
+
+
+</odoo>
