@@ -11,7 +11,7 @@
         <field name="arch" type="xml">
             <list>
                 <field name="employee_id"/>
-                <field name="user_id"/>
+                <field name="manager_id"/>
                 <field name="company_id"/>
             </list>
         </field>
@@ -25,28 +25,71 @@
                 <header>
                     <button name="request_to_approve" type="object"
                             string="Request to approve"
-                            invisible="state != 'new'"/>
+                            invisible="state != 'new' or emp_user_id != uid "/>
+                    <button name="approve" type="object"
+                            string="Approve"
+                            invisible="state != 'to_approve' or manager_user_id != uid "/>
+                    <button name="reject" type="object"
+                            string="reject"
+                            invisible="state != 'to_approve' or manager_user_id != uid "/>
+                    <button name="next_move" type="object"
+                            string="Next move"
+                            invisible="state != 'approved'"/>
                     <field name="state" widget="statusbar"
                             options="{'clickable': '1'}"/>
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                            <button name="action_purchase_orders"
+                                type="object"
+                                icon="edit_square"
+                                string="Purchase order"
+                                invisible="not purchase_order">
+                            <field name="purchase_order"/>
+                            <span class="o_stat_text"> - Purchase orders</span>
+                        </button>
+                        <button name="action_internal_transfer"
+                                type="object"
+                                icon="edit_square"
+                                string="Internal Transfer"
+                                invisible="not internal_transfer">
+                            <field name="internal_transfer"/>
+                            <span class="o_stat_text"> - Internal transfer</span>
+                        </button>
+                    </div>
                     <group>
                         <group>
-                            <field name="employee_id" required="True"/>
-                            <field name="user_id" required="True"/>
+                            <field name="employee_id" required="True"
+                            readonly="state != 'new'"/>
+                            <field name="manager_id" required="True"
+                            readonly="state != 'new'"/>
                         </group>
                         <group>
-                            <field name="company_id"/>
+                            <field name="company_id"
+                            readonly="state != 'new'"/>
                         </group>
                         <notebook>
                             <page string="lines">
-                                <field name="material_line_ids">
+                                <field name="material_line_ids"
+                                readonly="state != 'new'">
                                     <list editable="bottom">
                                         <field name="product_id"
                                                required="True"/>
+                                        <field name="availability"
+                                            widget="Badge"
+                                            decoration-warning="availability == 'unavailable'"
+                                            decoration-success="availability == 'available'"
+                                            string=""
+                                            invisible="method != 'internal_transfer'"/>
                                         <field name="method"
                                                required="True"/>
-                                        <field name="quantity"/>
+                                        <field name="picking_type_id"
+                                               invisible="method != 'internal_transfer'"
+                                               required="True"/>
+                                        <field name="source_id"
+                                                invisible="not picking_type_id"/>
+                                        <field name="destination_id"
+                                                invisible="not picking_type_id"/>
                                     </list>
                                 </field>
                             </page>
