@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="mail_activity_data_material_request"
+                model="mail.activity.type">
+            <field name="name">Material Request</field>
+            <field name="summary">A new Material Request need to approve</field>
+            <field name="icon">directions_car</field>
+            <field name="sequence">1</field>
+        </record>
+    </data>
+</odoo>

@@ -7,18 +7,22 @@ class MaterialRequest(models.Model):
 
     _name = 'material.request'
     _description = 'Material Request'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     employee_id = fields.Many2one('hr.employee','Employee',
                                   default=lambda self: self.env.user.employee_id.id)
     emp_user_id = fields.Many2one('res.users', related='employee_id.user_id')
     state = fields.Selection([('new','New'),
                               ('to_approve','To Approve'),
+                              ('to_requisition_head','To Requisition Head'),
                               ('approved','Approved'),
                               ('confirmed','Confirmed'),
                               ('rejected','Rejected'),],
-                             default='new')
+                             default='new',tracking=True)
     manager_id = fields.Many2one('hr.employee','Manager',related='employee_id.parent_id')
     manager_user_id = fields.Many2one('res.users', related='manager_id.user_id')
+    requisition_head_user_id = fields.Many2one('res.users')
+    requisition = fields.Boolean(default=False)
     company_id = fields.Many2one('res.company','Company',
                                  default=lambda self: self.env.company)
     purchase_order = fields.Integer(compute='_compute_purchase_order')
@@ -51,15 +55,28 @@ class MaterialRequest(models.Model):
             else:
                 if line.availability == 'unavailable':
                     raise UserError(f'The {line.product_id.name} product is not available in {line.source_id.name}.')
+
         self.state = 'to_approve'
 
     def approve(self):
         '''
         Approve button it visible to assigned manager.
+        if requisition option enabled in settings state-> to requisition head
+        also create an activity to requisition head.
         param:
             self
         '''
-        self.state = 'approved'
+        self.requisition = self.company_id.requisition
+        if self.requisition:
+            self.state = 'to_requisition_head'
+            self.requisition_head_user_id = self.company_id.requisition_head_id.id
+            self.activity_schedule(
+                act_type_xmlid='material_request.mail_activity_data_material_request',
+                user_id=self.requisition_head_user_id.id,
+                material_request_id=self.id
+                )
+        else:
+            self.state = 'approved'
 
     def reject(self):
         '''
@@ -67,8 +84,30 @@ class MaterialRequest(models.Model):
             param:
                 self
             '''
-        print(self.env.user)
         self.state = 'rejected'
+
+    def head_approve(self):
+        '''
+        Approve button it visible to requisition head
+        , if requisition enabled in settings and state in to requisition head
+        only  visible this button to change state into approved.
+        and aslo done the created activity to requisition head.
+        '''
+        activity = self.env['mail.activity'].search([('material_request_id', '=', self.id)])
+        activity.action_done()
+        self.state = 'approved'
+
+    def head_reject(self):
+        '''
+        reject button it visible to assigned manager.
+        self.state = 'rejected'
+        and also delete the created activity to the head
+        '''
+        activity = self.env['mail.activity'].search(
+            [('material_request_id', '=', self.id)])
+        activity.unlink()
+        self.state = 'rejected'
+
 
     def next_move(self):
         '''

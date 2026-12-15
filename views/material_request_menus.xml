@@ -7,5 +7,9 @@
             <menuitem id="material_menu" name="Material"
                       action="sale.product_template_action"/>
         </menuitem>
+        <menuitem id="material_request_submenu_2" name="Configration">
+            <menuitem id="settings_menu"
+                      action="action_material_request_configuration"/>
+        </menuitem>
     </menuitem>
 </odoo>

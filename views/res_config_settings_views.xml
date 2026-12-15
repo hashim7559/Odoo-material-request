@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_material"
+            model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.material</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Material" string="Material" name="material">
+                    <block title="Requests">
+                        <setting help="The head of the requisition." company_dependent="1">
+                            <field name="requisition"/>
+                            <field name="requisition_head_id"
+                                    invisible="not requisition"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+
+    <record id="action_material_request_configuration"
+            model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module' : 'material'}</field>
+    </record>
+
+</odoo>
